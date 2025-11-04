@@ -49,13 +49,11 @@ public class OrderItem {
     // Each item belongs to one order
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "order_id", nullable = false)
-    @JsonBackReference
     private Order order;
 
     // Mapping to product many orderedItems can have same product
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "product_id", nullable = false)
-    @JsonBackReference(value = "product-orderItem")
     private Product product;
 
     @Column(nullable = false)

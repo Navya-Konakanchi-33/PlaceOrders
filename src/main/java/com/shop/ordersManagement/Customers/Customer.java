@@ -47,7 +47,6 @@ public class Customer {
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = false)
     @ToString.Exclude//to avoid circular reference
     @Builder.Default// to set default values else gives null instead of empty list
-    @JsonManagedReference
     private List<Order> orders = List.of();
 }
 

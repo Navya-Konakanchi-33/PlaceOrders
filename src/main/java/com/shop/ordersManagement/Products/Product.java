@@ -47,6 +47,5 @@ public class Product {
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL, orphanRemoval = false)
     @ToString.Exclude
     @Builder.Default
-    @JsonManagedReference(value = "product-orderItem")
     private List<OrderItem> orderItems = List.of();
 }

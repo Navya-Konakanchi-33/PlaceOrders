@@ -51,12 +51,10 @@ public class Order {
     // Mapping to customer
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
-    @JsonBackReference
     private Customer customer;
 
     // One order has multiple order items
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference
     private List<OrderItem> items;
 
     private double totalAmount;
