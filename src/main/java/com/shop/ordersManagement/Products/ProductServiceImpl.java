@@ -6,8 +6,17 @@ import org.springframework.stereotype.Service;
 
 import com.shop.ordersManagement.Exception.ResourceNotFoundException;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+/*
+ * ProductImpl provides implementation for 
+ * adding new products
+ * updating existing products and their stock based on orders place
+ * getting single product & multiple product details
+ */
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -21,6 +30,7 @@ public class ProductServiceImpl implements ProductService{
 	}
 
 	@Override
+	@Transactional
 	public Product updateProduct(Integer id, Product product) {
 		Product existingproduct = productRepo.findById(id)
                 .orElseThrow(()-> new ResourceNotFoundException("Product doesn't Exists with Id:"+id));

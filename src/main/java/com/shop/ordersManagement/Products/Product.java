@@ -19,6 +19,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+/*
+ * Product Entity to get customer details from database &
+ * save details of product by mapping to database fields
+ */
 @Entity
 @Table(
     name = "products"

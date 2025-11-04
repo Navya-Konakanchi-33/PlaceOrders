@@ -17,6 +17,23 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Represents a single item within an order.
+ *
+ * Each {OrderItem} refers to a specific {@link com.shop.ordersManagement.Products.Product},
+ * along with the quantity purchased and the price at the time of purchase.
+ *
+ * Why separate entity?
+ * The separation between Order and OrderItem provides:
+ * 
+ *  ->A Product can appear in many orders, and each Order can contain many products.
+ *     That’s a Many-to-Many relationship.
+ *  ->Many-to-Many can only be implemented via a mapping (junction) table.
+ *  ->order_item — it maps between orders and products
+ *  ->Better query performance when fetching item-level details
+ *  ->Auditing and tracking of product-level order history
+ */
+
 @Entity
 @Table(name = "order_items")
 @Data
@@ -27,7 +44,7 @@ public class OrderItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Integer id;
 
     // Each item belongs to one order
     @ManyToOne(fetch = FetchType.LAZY)

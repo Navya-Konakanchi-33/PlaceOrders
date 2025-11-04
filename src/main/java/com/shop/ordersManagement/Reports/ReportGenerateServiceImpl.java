@@ -9,12 +9,20 @@ import com.shop.ordersManagement.Exception.ResourceNotFoundException;
 import com.shop.ordersManagement.Orders.CustomerOrderReport;
 import com.shop.ordersManagement.Orders.OrderRepo;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+/*
+ * ReportGEnerateImpl provides implementation for 
+ * getting total orders placed by customers
+ * getting top 5 customers based on orders count
+ */
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class ReportGenerateServiceImpl implements ReportGenerateService {
 
     private final OrderRepo orderRepo;

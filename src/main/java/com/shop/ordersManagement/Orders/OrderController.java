@@ -21,16 +21,16 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping("/placeOrder/{customerId}")
-    public ResponseEntity<Order> placeOrder(
+    public ResponseEntity<OrderResponse> placeOrder(
             @PathVariable Integer customerId,
             @RequestBody OrderRequest request) {
 
-        Order order = orderService.placeOrder(customerId, request.getOrderItems());
-        return ResponseEntity.status(HttpStatus.CREATED).body(order);
+        OrderResponse response = orderService.placeOrder(customerId, request.getOrderItems());
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping("/customer/{customerId}")
-    public List<Order> getOrdersByCustomer(@PathVariable Integer customerId) {
+    public List<OrderResponse> getOrdersByCustomer(@PathVariable Integer customerId) {
         return orderService.getOrdersByCustomer(customerId);
     }
 }

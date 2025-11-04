@@ -19,6 +19,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
+/*
+ * Customer Entity to get customer details from database &
+ * save details of customer by mapping to database fields
+ */
+
 @Entity
 @Table(name = "customer")
 @Data
@@ -40,8 +45,8 @@ public class Customer {
     private String phone;
     
     @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL, orphanRemoval = false)
-    @ToString.Exclude
-    @Builder.Default
+    @ToString.Exclude//to avoid circular reference
+    @Builder.Default// to set default values else gives null instead of empty list
     @JsonManagedReference
     private List<Order> orders = List.of();
 }

@@ -1,13 +1,17 @@
 package com.shop.ordersManagement.Customers;
 
 import java.util.List;
-
 import org.springframework.stereotype.Service;
-
 import com.shop.ordersManagement.Exception.ResourceNotFoundException;
-
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+
+/*
+ * CustomerImpl provides implementation for 
+ * adding new customers
+ * updating existing customer details
+ * getting single customer & multiple customers
+ */
 @Slf4j
 @Service
 @RequiredArgsConstructor

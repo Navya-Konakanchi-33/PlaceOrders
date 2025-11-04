@@ -22,6 +22,20 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+/**
+ * Represents an order placed by a customer.
+ *
+ * Each order belongs to a single {@link com.shop.ordersManagement.Customers.Customer}
+ * and contains one or more {@link com.shop.ordersManagement.Orders.OrderItem}.
+ * It also stores the total amount for all items in the order.
+ *
+ * Design Note:
+ * Keeping {@code Order} separate from {@code OrderItem} allows better flexibility in
+ * tracking individual items and calculating totals accurately.
+ *
+ */
+
+
 @Entity
 @Table(name = "orders") // avoid reserved keyword 'order'
 @Data
@@ -45,7 +59,6 @@ public class Order {
     @JsonManagedReference
     private List<OrderItem> items;
 
-    @Column(nullable = false)
     private double totalAmount;
 
    
